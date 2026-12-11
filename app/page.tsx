@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description:
     "Inspired Accounting — Chartered Certified Accountants in Leicester. Clarity, confidence and growth for ambitious businesses. Free discovery call available.",
   openGraph: {
+    url: "/",
     title: "Inspired Accounting | Chartered Certified Accountants Leicester",
     description:
       "Helping talented business owners make, manage and multiply money. Chartered Certified Accountants based in Leicester since 2006.",
