@@ -4,6 +4,12 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { getSearchIndex } from "@/lib/search";
+import {
+  SITE_URL,
+  BUSINESS,
+  GOOGLE_BUSINESS_PROFILE_URL,
+  GOOGLE_SITE_VERIFICATION,
+} from "@/lib/site";
 
 const libreBaskerville = Libre_Baskerville({
   weight: ["400", "700"],
@@ -21,8 +27,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Inspired Accounting | Chartered Accountants Leicester",
+    default: "Inspired Accounting | Chartered Certified Accountants Leicester",
     template: "%s | Inspired Accounting",
   },
   description:
@@ -38,15 +45,46 @@ export const metadata: Metadata = {
     "business accountant",
   ],
   authors: [{ name: "Inspired Accounting" }],
+  // "./" gives every page a self-referencing canonical on the live domain.
+  alternates: {
+    canonical: "./",
+  },
   openGraph: {
     type: "website",
     locale: "en_GB",
     siteName: "Inspired Accounting",
+    url: "./",
   },
   robots: {
     index: true,
     follow: true,
   },
+  ...(GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
+    : {}),
+};
+
+// LocalBusiness structured data, so Google can match the site to the
+// practice's Google Business Profile (same name, address and phone).
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "@id": `${SITE_URL}/#business`,
+  name: BUSINESS.name,
+  legalName: BUSINESS.legalName,
+  description: BUSINESS.description,
+  url: SITE_URL,
+  logo: `${SITE_URL}${BUSINESS.logo}`,
+  image: `${SITE_URL}${BUSINESS.logo}`,
+  telephone: BUSINESS.telephone,
+  foundingDate: BUSINESS.foundingDate,
+  address: { "@type": "PostalAddress", ...BUSINESS.address },
+  areaServed: "Leicester",
+  sameAs: [
+    ...BUSINESS.sameAs,
+    ...(GOOGLE_BUSINESS_PROFILE_URL ? [GOOGLE_BUSINESS_PROFILE_URL] : []),
+  ],
+  ...(GOOGLE_BUSINESS_PROFILE_URL ? { hasMap: GOOGLE_BUSINESS_PROFILE_URL } : {}),
 };
 
 export default function RootLayout({
@@ -63,6 +101,10 @@ export default function RootLayout({
         <Navbar searchIndex={getSearchIndex()} />
         <main>{children}</main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
       </body>
     </html>
   );

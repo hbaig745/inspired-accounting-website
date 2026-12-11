@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 import { getAllPosts } from "@/lib/blog";
 import { getAllCaseStudies } from "@/lib/case-studies";
 import { staticPages, type SearchType } from "@/lib/search";
 
-const BASE_URL = "https://www.inspiredaccounting.co.uk";
+const BASE_URL = SITE_URL;
 
 /** Per-page overrides for the top-level pages; everything else falls back to type. */
 const PAGE_PRIORITY: Record<string, number> = {
