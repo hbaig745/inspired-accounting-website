@@ -43,3 +43,15 @@ export const GOOGLE_BUSINESS_PROFILE_URL = "https://share.google/Tyc1UnCF44Oc5f1
  * Leave empty if the domain is verified by DNS instead.
  */
 export const GOOGLE_SITE_VERIFICATION = "";
+
+/**
+ * Google Ads (account 877-744-0158). The tag only sets advertising cookies
+ * after a visitor accepts them in the cookie banner (Google Consent Mode).
+ */
+export const GOOGLE_ADS_ID = "AW-18620252279";
+
+/** Google Ads conversion actions ("send_to" values). */
+export const GOOGLE_ADS_CONVERSIONS = {
+  contactForm: "AW-18620252279/pbDTCJvas8odEPeA6q5F",
+  phoneClick: "AW-18620252279/7JD4CMiltModEPeA6q5F",
+};
