@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 
 const footerNav = [
   { label: "Services", href: "/services" },
@@ -165,6 +166,7 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
+            <CookieSettingsButton className="text-white/50 hover:text-white/70 text-xs transition-colors duration-200" />
             <span className="text-white/30 text-xs">
               © {new Date().getFullYear()}
             </span>
