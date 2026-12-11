@@ -36,7 +36,7 @@ export const BUSINESS = {
  * https://maps.app.goo.gl/...). When set, it is added to the structured data
  * so Google ties the website and the profile together. Leave empty until known.
  */
-export const GOOGLE_BUSINESS_PROFILE_URL = "";
+export const GOOGLE_BUSINESS_PROFILE_URL = "https://share.google/Tyc1UnCF44Oc5f16r";
 
 /**
  * Google Search Console HTML-tag verification code (the `content` value only).
