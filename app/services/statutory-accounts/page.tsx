@@ -126,7 +126,7 @@ export default function StatutoryAccountsPage() {
             <div className="lg:col-span-5">
               <h2 className="font-baskerville text-2xl md:text-3xl text-navy">Fees</h2>
               <p className="mt-4 text-navy/60 leading-relaxed">
-                Your fee is agreed before we start, so you know the cost up front. Tell us about your company and we&apos;ll confirm it promptly — you can expect fast, efficient communication throughout.
+                Your fee is agreed before we start, so you know the cost up front. Tell us about your company and we&apos;ll confirm it promptly — we reply to every enquiry the same day.
               </p>
             </div>
             <div className="lg:col-span-6 lg:col-start-7 space-y-6">
