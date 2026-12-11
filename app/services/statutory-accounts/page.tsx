@@ -56,6 +56,14 @@ const whoWeWorkWith = [
   "Businesses looking to move from basic bookkeeping to a more strategic accounting partner",
 ];
 
+const fees = [
+  {
+    title: "Limited company accounts and corporation tax return",
+    price: "from £650",
+    body: "Your year-end statutory accounts prepared and filed at Companies House, plus your corporation tax return (CT600) filed with HMRC.",
+  },
+];
+
 export default function StatutoryAccountsPage() {
   return (
     <>
@@ -106,6 +114,31 @@ export default function StatutoryAccountsPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Fees */}
+      <section id="fees" className="bg-[rgb(238,234,229)] py-14 md:py-20 scroll-mt-24">
+        <div className="container-max section-padding">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-5">
+              <h2 className="font-baskerville text-2xl md:text-3xl text-navy">Fees</h2>
+              <p className="mt-4 text-navy/60 leading-relaxed">
+                Your fee is agreed before we start, so you know the cost up front. Tell us about your company and we&apos;ll confirm it promptly — we reply to every enquiry the same day.
+              </p>
+            </div>
+            <div className="lg:col-span-6 lg:col-start-7 space-y-6">
+              {fees.map((f) => (
+                <div key={f.title} className="border-l-4 border-[#A89B8C] pl-6">
+                  <h3 className="font-baskerville text-lg text-navy">{f.title}</h3>
+                  <p className="mt-1 font-baskerville text-3xl text-navy">
+                    {f.price} <span className="font-sans text-sm text-navy/50">+ VAT</span>
+                  </p>
+                  <p className="mt-2 text-navy/60 text-sm leading-relaxed">{f.body}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
