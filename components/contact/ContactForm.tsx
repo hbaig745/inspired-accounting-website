@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { GOOGLE_ADS_CONVERSIONS } from "@/lib/site";
+import { trackConversion } from "@/lib/gtag";
 
 const services = [
   "Limited Company Accounts",
@@ -47,6 +49,10 @@ export default function ContactForm() {
       });
 
       if (res.ok) {
+        trackConversion(GOOGLE_ADS_CONVERSIONS.contactForm, {
+          email: data.get("email") ?? undefined,
+          phone: data.get("phone") ?? undefined,
+        });
         setFormState("success");
         form.reset();
       } else {
@@ -185,8 +191,12 @@ export default function ContactForm() {
           className="mt-0.5 w-4 h-4 rounded border-taupe/40 text-steel focus:ring-steel/50"
         />
         <label htmlFor="consent" className="text-sm text-navy/55 leading-relaxed">
-          I agree to being contacted regarding my enquiry. We will never share
-          your details with third parties.
+          I agree to being contacted regarding my enquiry. We will never sell
+          your details or share them for anyone else&apos;s marketing. See our{" "}
+          <a href="/privacy" className="underline underline-offset-2 decoration-navy/30 hover:decoration-navy">
+            Privacy Policy
+          </a>
+          .
         </label>
       </div>
 
