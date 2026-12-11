@@ -6,11 +6,11 @@ import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/site";
 /*
  * Genuine Google reviews for the practice (Gower Accountancy, ACCA — Leicester),
  * transcribed verbatim from the firm's Google Business profile
- * (4.8 average / 57 reviews). Do not paraphrase the quotes — their value is that
+ * (4.8 average / 59 reviews). Do not paraphrase the quotes — their value is that
  * they are real. See https://www.google.com/search?q=Gower+Accountancy+ACCA+Leicester+reviews
  */
 const GOOGLE_RATING = "4.8";
-const GOOGLE_REVIEW_COUNT = 57;
+const GOOGLE_REVIEW_COUNT = 59;
 // Inspired Accounting's Google Business Profile (from the profile's Share button)
 const GOOGLE_REVIEWS_URL = GOOGLE_BUSINESS_PROFILE_URL;
 
