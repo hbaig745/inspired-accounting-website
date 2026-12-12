@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllCaseStudies } from "@/lib/case-studies";
 import Testimonials from "@/components/home/Testimonials";
+import { GOOGLE_RATING_FALLBACK } from "@/lib/google-rating";
+import { getGoogleRating } from "@/lib/google-reviews";
 
 export const metadata: Metadata = {
   title: "Case Studies",
@@ -9,7 +11,8 @@ export const metadata: Metadata = {
     "Real results for real businesses. Read how Inspired Accounting helped clients overcome financial challenges and achieve significant growth.",
 };
 
-export default function CaseStudiesPage() {
+export default async function CaseStudiesPage() {
+  const googleRating = await getGoogleRating(GOOGLE_RATING_FALLBACK);
   const caseStudies = getAllCaseStudies();
 
   return (
@@ -86,7 +89,7 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* Client testimonials — verified Google reviews */}
-      <Testimonials />
+      <Testimonials googleRating={googleRating} />
 
       {/* CTA */}
       <section className="bg-[rgb(238,234,229)] py-20">

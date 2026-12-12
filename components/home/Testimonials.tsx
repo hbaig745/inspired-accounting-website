@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/site";
+import { GOOGLE_RATING_FALLBACK } from "@/lib/google-rating";
 
 /*
  * Genuine Google reviews for the practice (Gower Accountancy, ACCA — Leicester),
@@ -9,8 +10,8 @@ import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/site";
  * (4.8 average / 59 reviews). Do not paraphrase the quotes — their value is that
  * they are real. See https://www.google.com/search?q=Gower+Accountancy+ACCA+Leicester+reviews
  */
-const GOOGLE_RATING = "4.8";
-const GOOGLE_REVIEW_COUNT = 59;
+// Pages pass in the live Google figures (see lib/google-reviews.ts); the
+// fallback in lib/google-rating.ts is used if they aren't available.
 // Inspired Accounting's Google Business Profile (from the profile's Share button)
 const GOOGLE_REVIEWS_URL = GOOGLE_BUSINESS_PROFILE_URL;
 
@@ -104,7 +105,11 @@ function Stars() {
   );
 }
 
-export default function Testimonials() {
+export default function Testimonials({
+  googleRating = GOOGLE_RATING_FALLBACK,
+}: {
+  googleRating?: { rating: string; count: number };
+}) {
   return (
     <section
       className="bg-[#FAF8F5] border-t-4 border-[#A89B8C] py-24 md:py-32"
@@ -141,12 +146,12 @@ export default function Testimonials() {
             <div className="leading-tight">
               <div className="flex items-center gap-2">
                 <span className="font-baskerville text-2xl text-navy">
-                  {GOOGLE_RATING}
+                  {googleRating.rating}
                 </span>
                 <Stars />
               </div>
               <span className="text-taupe text-sm">
-                Based on {GOOGLE_REVIEW_COUNT} Google reviews
+                Based on {googleRating.count} Google reviews
                 <span className="text-steel group-hover:text-navy transition-colors">
                   {" "}
                   · Read all
