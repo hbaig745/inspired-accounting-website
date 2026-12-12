@@ -5,7 +5,7 @@ import { LegalLayout, Section, P, Bullets } from "@/components/legal/Legal";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "How Inspired Accounting uses cookies on this website — essential cookies and the third-party cookies set by our embedded Google Map.",
+    "How Inspired Accounting uses cookies on this website — essential cookies, optional Google Ads cookies, and the cookies set by our embedded Google Map.",
 };
 
 const linkClass =
@@ -20,6 +20,13 @@ const cookieRows: { source: string; purpose: string; type: string; duration: str
     duration: "Session / short-lived",
   },
   {
+    source: "Google Ads (Google)",
+    purpose:
+      "Tells us when someone who clicked one of our Google adverts then sends an enquiry or calls us, so we can see which adverts work. Only set if you choose \u201cAccept cookies\u201d.",
+    type: "Advertising (optional)",
+    duration: "Up to 90 days",
+  },
+  {
     source: "Google Maps (Google)",
     purpose:
       "Displays the embedded map on our Contact page. Google may set cookies to remember settings and for security.",
@@ -32,7 +39,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalLayout
       title="Cookie Policy"
-      updated="26 July 2026"
+      updated="11 December 2026"
       lead={
         <>
           {`This policy explains how and why we use cookies and similar technologies on this website. It should be read alongside our `}
@@ -51,7 +58,10 @@ export default function CookiePolicyPage() {
 
       <Section id="how-we-use" heading="How we use cookies">
         <P>
-          {`We keep our use of cookies to a minimum. This website does not use analytics, advertising or tracking cookies, and we do not build profiles of visitors. The only cookies involved are those needed to run the site securely, plus third-party cookies set by the map we embed on our Contact page.`}
+          {`We keep our use of cookies to a minimum. The site uses cookies needed to run it securely, the third-party cookies set by the map on our Contact page and, only if you agree, Google Ads cookies that show us which of our adverts lead to enquiries. We do not use analytics cookies, and we do not build profiles of visitors.`}
+        </P>
+        <P>
+          {`When you first visit, a banner asks whether you accept the optional Google Ads cookies. If you choose "Essential only", none are set, and Google receives only basic, cookie-free signals that cannot identify you. You can change your choice at any time using "Cookie settings" at the bottom of every page.`}
         </P>
       </Section>
 
@@ -132,8 +142,8 @@ export default function CookiePolicyPage() {
       <Section id="contact" heading="Contact us">
         <P>
           {`If you have any questions about our use of cookies, please email us at `}
-          <a href="mailto:support@goweronline.co.uk" className={linkClass}>
-            support@goweronline.co.uk
+          <a href="mailto:info@inspired-accounting.co.uk" className={linkClass}>
+            info@inspired-accounting.co.uk
           </a>
           {`, call us on `}
           <a href="tel:01162206019" className={linkClass}>

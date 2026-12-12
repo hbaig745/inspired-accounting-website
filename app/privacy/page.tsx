@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      updated="26 July 2026"
+      updated="11 December 2026"
       lead={
         <>
           {`This policy explains how we collect, use, share and protect your personal information when you visit this website, get in touch with us, or become a client. We are committed to handling your data responsibly and in line with UK data protection law.`}
@@ -49,6 +49,10 @@ export default function PrivacyPolicyPage() {
             <>
               <strong>{`Correspondence. `}</strong>
               {`Records of our communications with you, such as emails, letters, calls and messages.`}
+            </>,
+            <>
+              <strong>{`Advertising measurement. `}</strong>
+              {`If you accept Google Ads cookies, Google records whether you reached our site from one of our adverts and later sent an enquiry or called us. When you send our contact form, your email address and phone number are also passed to Google in a scrambled (hashed) form, so Google can match the enquiry to an advert click. Google uses this only to measure our adverts for us.`}
             </>,
             <>
               <strong>{`Technical information. `}</strong>
@@ -85,6 +89,10 @@ export default function PrivacyPolicyPage() {
               {`— on the basis of our legitimate interests in running our business efficiently and securely.`}
             </>,
             <>
+              <strong>{`To measure how well our adverts work `}</strong>
+              {`— only where you have accepted Google Ads cookies, on the basis of your consent, which you can withdraw at any time using "Cookie settings" at the bottom of any page.`}
+            </>,
+            <>
               <strong>{`To send you updates or marketing `}</strong>
               {`— only where you have given us your consent, which you can withdraw at any time.`}
             </>,
@@ -101,6 +109,10 @@ export default function PrivacyPolicyPage() {
             <>
               <strong>{`Trusted service providers (processors) `}</strong>
               {`who help us run our business under strict confidentiality — for example our website and form hosting provider (Netlify) and the accounting software we use to deliver our services (such as Xero and Dext). Our client work is carried out in-house; we do not outsource it to third-party processing centres.`}
+            </>,
+            <>
+              <strong>{`Google, `}</strong>
+              {`which provides our Google Ads advertising. If you have accepted Google Ads cookies, Google receives the advertising measurement information described above, under the Google Ads Data Processing Terms, solely to measure how well our adverts work.`}
             </>,
             <>
               <strong>{`HMRC, Companies House and other authorities `}</strong>
@@ -194,8 +206,8 @@ export default function PrivacyPolicyPage() {
             </>,
             <>
               {`By email: `}
-              <a href="mailto:support@goweronline.co.uk" className={linkClass}>
-                support@goweronline.co.uk
+              <a href="mailto:info@inspired-accounting.co.uk" className={linkClass}>
+                info@inspired-accounting.co.uk
               </a>
               {` (for the attention of Javeed Baig)`}
             </>,

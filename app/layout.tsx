@@ -3,6 +3,9 @@ import { Libre_Baskerville, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import GoogleTag from "@/components/consent/GoogleTag";
+import CookieBanner from "@/components/consent/CookieBanner";
+import PhoneClickTracker from "@/components/consent/PhoneClickTracker";
 import { getSearchIndex } from "@/lib/search";
 import {
   SITE_URL,
@@ -101,6 +104,9 @@ export default function RootLayout({
         <Navbar searchIndex={getSearchIndex()} />
         <main>{children}</main>
         <Footer />
+        <CookieBanner />
+        <PhoneClickTracker />
+        <GoogleTag />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
